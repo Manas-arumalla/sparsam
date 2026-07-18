@@ -1,0 +1,2 @@
+dataset,solver,nc,np,nobs,behind_camera_init,chi2_init,chi2_final,iterations,converged,message,seconds_median,seconds_min,seconds_max,max_iterations,gradient_tol,step_tol,rel_chi2_tol,gauge_sigma,lm_tau,lm_max_lambda,lm_min_lambda,damping,acceptance
+ladybug49,lm-schur,49,7776,31843,31,1701824.9213616757,27495.25145738319,52,1,"relative chi2 tolerance",1.739293727,1.696836309,1.771518192,100,1e-10,9.9999999999999998e-13,9.9999999999999995e-07,9.9999999999999995e-07,1.0000000000000001e-05,1000000000000,9.9999999999999998e-13,lambda*I,any-cost-decrease

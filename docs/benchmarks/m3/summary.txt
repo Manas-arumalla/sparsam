@@ -1,0 +1,6 @@
+noiseless/gn: chi2 plateau (increase below tolerance) after 6 iters, chi2 1.869963e-22 (converged=1)
+noiseless/lm: step tolerance after 12 iters, chi2 1.661552e-22 (converged=1)
+noisy/gn: chi2 plateau (increase below tolerance) after 6 iters, chi2 8.229550e+00 (converged=1)
+noisy/lm: relative chi2 tolerance after 8 iters, chi2 8.229550e+00 (converged=1)
+hard_init/gn: chi2 increased — GN diverged after 1 iters, chi2 5.124172e+09 (converged=0)
+hard_init/lm: chi2 plateau (no acceptable decrease beyond tolerance) after 19 iters, chi2 7.032671e-23 (converged=1)

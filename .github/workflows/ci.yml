@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - name: release
+            cmake_flags: "-DCMAKE_BUILD_TYPE=Release"
+            build_jobs: 4
+          - name: sanitize
+            cmake_flags: "-DCMAKE_BUILD_TYPE=RelWithDebInfo -DSPARSAM_SANITIZE=ON"
+            # ASan-instrumented Eigen-heavy TUs exhaust the runner's memory at
+            # full parallelism; two jobs fit comfortably.
+            build_jobs: 2
+    name: build-test (${{ matrix.config.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Eigen
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends libeigen3-dev
+      - name: Configure
+        run: cmake -S . -B build ${{ matrix.config.cmake_flags }}
+      - name: Build
+        run: cmake --build build --parallel ${{ matrix.config.build_jobs }}
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-format (pinned)
+        run: pip install "clang-format==$(cat .clang-format-version)"
+      - name: Check formatting
+        run: bash scripts/check_format.sh check
+      - name: Dependency-policy include check
+        run: |
+          bash scripts/check_forbidden_includes.sh --self-test
+          bash scripts/check_forbidden_includes.sh

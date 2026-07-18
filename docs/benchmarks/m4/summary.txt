@@ -1,0 +1,6 @@
+M3500: 3500 variables, 5454 factors
+m3500/natural: chi2 2.634713e+06, median factor+solve 1623.49 ms
+m3500/rcm: chi2 2.634713e+06, median factor+solve 20.76 ms
+m3500/rcm: delta rel diff vs natural 4.12e-10
+m3500/amd: chi2 2.634713e+06, median factor+solve 4.45 ms
+m3500/amd: delta rel diff vs natural 4.23e-10

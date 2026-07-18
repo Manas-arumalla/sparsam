@@ -1,0 +1,3 @@
+dataset,solver,chi2_init,chi2_final,iterations,converged,message,seconds_median,seconds_min,seconds_max
+m3500b,gn,52460606.627569981,52460606.627569981,1,0,"chi2 increased — GN diverged",0.027750825,0.027053938,0.034667770000000001
+m3500b,lm,52460606.627569981,101508.91030727343,200,0,"max iterations",1.80243094,1.679785756,1.875325377

@@ -1,0 +1,30 @@
+# Build (root-anchored: future tests/data or src fixtures must stay visible).
+# /build*/ also covers build-san/, which CLAUDE.md instructs developers to
+# create — untracked build trees must never reach the format gate.
+/build*/
+/cmake-build-*/
+*.o
+*.a
+*.so
+
+# Datasets (fetched by scripts/fetch_datasets.sh, pinned by checksum — never committed)
+/data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# Benchmark scratch (raw committed CSVs live in docs/benchmarks/, not here)
+/bench/out/
+
+# Bench .g2o re-dumps are dataset copies (same never-committed policy as /data/):
+# the bench writes them next to the CSVs so the oracle reads an identical
+# problem, but only CSVs/trajectories/plots/summaries are committed.
+docs/benchmarks/**/*.g2o
